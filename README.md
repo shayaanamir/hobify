@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/icon.png" alt="Hobify logo" width="110" />
+<img src="assets/logo.png" alt="Hobify logo" width="120" />
 
 # Hobify
 
@@ -18,7 +18,7 @@ A cross-platform mobile app built with React Native & Expo for logging hobby ses
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 | Home | Hobby Detail | Log Activity | Goals |
 |:---:|:---:|:---:|:---:|
@@ -30,49 +30,49 @@ A cross-platform mobile app built with React Native & Expo for logging hobby ses
 
 ---
 
-## ✨ Features
+## Features
 
-### 🎯 Hobby tracking
+### Hobby tracking
 - Create hobbies with a custom **name, type, category, colour and icon**.
 - Two hobby types: **activity** hobbies (e.g. guitar, running), tracked by time, and **media** hobbies (e.g. movies, gaming, reading), tracked by the items you consume.
 - Per-hobby dashboard with **total hours, day streak, session count**, the current week's activity, active goals and your collection.
 
-### ⏱️ Session logging
+### Session logging
 - Log sessions with a **duration, date and optional notes**.
 - For media hobbies, pick an item from your library or search for a new one, then set its **rating and status**.
 
-### 🎬 Media library
+### Media library
 - Built-in search across three external catalogues:
   - **TMDB** for movies & TV shows
   - **IGDB** for video games
   - **Open Library** for books
 - A **Collection** screen and a detail page for each item, showing its synopsis and your logged activity.
 
-### 🏆 Goals
+### Goals
 - Goal types: **Weekly Hours**, **Sessions / Week**, **Streak Days** and **Items Completed**.
 - Animated **progress rings** and a consistency overview.
 
-### 📅 Calendar & planning
+### Calendar & planning
 - A monthly calendar showing logged sessions.
 - **Plan future sessions** with a hobby, a description, a duration and notes; upcoming plans appear on the Home screen.
 
-### 🏠 Home dashboard
+### Home dashboard
 - Today's stats at a glance, a **7-day activity chart**, upcoming plans, recent activity and "Jump Back In" shortcuts.
 
-### 👥 Community
+### Community
 - A social feed with posts typed as **Progress, Achievement, Milestone, Discussion or Question**.
 - Tag a hobby or a media item in a post, and comment on others' posts.
 - **Follow** other users and view their profiles, hobbies and posts.
 - **Community Guides**: write and read long-form guides with simple markdown (`**bold**`, `- bullets`).
 
-### 👤 Profile
+### Profile
 - Firebase email/password authentication with session persistence.
 - Edit your display name and avatar (camera or photo library).
 - View your posts, followers and following.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |---|---|
@@ -88,7 +88,7 @@ A cross-platform mobile app built with React Native & Expo for logging hobby ses
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 hobify/
@@ -107,7 +107,7 @@ hobify/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - [Node.js](https://nodejs.org/) 18+ and npm
@@ -155,7 +155,7 @@ npm run ios        # Open on the iOS simulator (macOS only)
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ```bash
 npm test
@@ -165,7 +165,7 @@ The test suite covers `HobbyCard`, the auth slice, the IGDB service and the time
 
 ---
 
-## 📦 Building
+## Building
 
 Builds are configured with [EAS](https://docs.expo.dev/build/introduction/) (see `eas.json`):
 
@@ -176,7 +176,7 @@ npx eas build --platform android --profile production   # Store build
 
 ---
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 - Movie & TV data from [TMDB](https://www.themoviedb.org/). This product uses the TMDB API but is not endorsed or certified by TMDB.
 - Game data from [IGDB](https://www.igdb.com/).
