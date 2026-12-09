@@ -1,0 +1,92 @@
+rules_version = '2';
+
+// Firestore security rules for Hobify.
+// Paste into Firebase Console → Firestore Database → Rules, then Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // The document being created belongs to the caller.
+    function creatingOwn() {
+      return signedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // The existing document belongs to the caller (and ownership is not reassigned).
+    function ownsExisting() {
+      return signedIn()
+        && resource.data.userId == request.auth.uid
+        && (request.resource == null || request.resource.data.userId == request.auth.uid);
+    }
+
+    // Any signed-in user may only touch these counter / like fields.
+    function onlyChanges(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+
+    // ── User profiles ─────────────────────────────────────────────────────────
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.auth.uid == uid;
+      allow delete: if false;
+    }
+
+    // ── Private-ish per-user data (readable by signed-in users so profiles,
+    //    feed activity and stats of other users can be shown) ─────────────────
+    match /hobbies/{id} {
+      allow read: if signedIn();
+      allow create: if creatingOwn();
+      allow update, delete: if ownsExisting();
+    }
+
+    match /sessions/{id} {
+      allow read: if signedIn();
+      allow create: if creatingOwn();
+      allow update, delete: if ownsExisting();
+    }
+
+    match /goals/{id} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if creatingOwn();
+      allow update, delete: if ownsExisting();
+    }
+
+    match /plannedActivities/{id} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if creatingOwn();
+      allow update, delete: if ownsExisting();
+    }
+
+    // ── Social ────────────────────────────────────────────────────────────────
+    match /posts/{id} {
+      allow read: if signedIn();
+      allow create: if creatingOwn();
+      allow update: if ownsExisting()
+        || (signedIn() && onlyChanges(['likes', 'likedBy', 'commentCount']));
+      allow delete: if ownsExisting();
+    }
+
+    match /guides/{id} {
+      allow read: if signedIn();
+      allow create: if creatingOwn();
+      allow update: if ownsExisting()
+        || (signedIn() && onlyChanges(['likes', 'likedBy']));
+      allow delete: if ownsExisting();
+    }
+
+    match /comments/{id} {
+      allow read: if signedIn();
+      allow create: if creatingOwn();
+      allow update, delete: if ownsExisting();
+    }
+
+    match /follows/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.followerId == request.auth.uid;
+      allow delete: if signedIn() && resource.data.followerId == request.auth.uid;
+      allow update: if false;
+    }
+  }
+}
